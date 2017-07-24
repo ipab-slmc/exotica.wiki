@@ -1,10 +1,10 @@
 # URDF File
 
-As detailed in the explanation of EXOTica, the library extracts the dimensions and details of the robot from the robot's URDF configuration file. The URDF file for the LWR_kuka arm included in the source files will be used throughout these tutorials. (https://github.com/openhumanoids/exotica/blob/master/examples/exotica_examples/resources/lwr_simplified.urdf)
+As detailed in the explanation of EXOTica, the library extracts the dimensions and details of the robot from the robot's URDF configuration file. The URDF file for the [LWR_simplified](https://github.com/openhumanoids/exotica/blob/master/examples/exotica_examples/resources/lwr_simplified.urdf) kuka arm included in the source files will be used throughout these tutorials.
 
 # SRDF File
 
-In addition to the URDF file, an SRDF file is also required. This contains semantic information about the robot extracted from the URDF. EXOTica extracts joint dimensions, limits, DH parameters and self collision matrices from the SRDF file. Follow the MoveIt! setup assistant tutorial to generate an SRDF file. The SRDF file for the LWR_kuka arm included in the source files will be used throughout these tutorials. (https://github.com/openhumanoids/exotica/blob/master/examples/exotica_examples/resources/lwr_simplified.srdf)
+In addition to the URDF file, an SRDF file is also required. This contains semantic information about the robot extracted from the URDF. EXOTica extracts joint dimensions, limits, DH parameters and self collision matrices from the SRDF file. Follow the MoveIt! setup assistant tutorial to generate an SRDF file. The [SRDF file](https://github.com/openhumanoids/exotica/blob/master/examples/exotica_examples/resources/lwr_simplified.srdf) for the LWR_kuka arm included in the source files will be used throughout these tutorials.
 
 We will direct EXOTica to the URDF and SRDF files in the ROSLaunch section.
 
