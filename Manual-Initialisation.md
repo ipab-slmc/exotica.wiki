@@ -1,0 +1,1 @@
+Manual initialisation encapsulates all initialisation and handling of EXOTica within your own C++ code, with no external XML files. This could be a preferred if your project has been finalised and does not need to be changed or if you prefer to have all your EXOTica code in one place. 
