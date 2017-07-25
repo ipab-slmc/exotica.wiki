@@ -4,5 +4,5 @@
     - **XML**
         - **[XML Initialisation](https://github.com/openhumanoids/exotica/wiki/XML)**
         - **[XML Parsing](https://github.com/openhumanoids/exotica/wiki/XML-Parsing)**
-    - **[Cpp Initialisation](https://github.com/openhumanoids/exotica/wiki/Cpp-Initialisation)**
+    - **[Manual Initialisation](https://github.com/openhumanoids/exotica/wiki/Manual-Initialisation)**
 * **[Using EXOTica](https://github.com/openhumanoids/exotica/wiki/Using-EXOTica)**
