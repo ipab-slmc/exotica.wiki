@@ -117,4 +117,4 @@ Finally, we must set up the task `W`. This simply consists of a vector of descen
 
 
 ### Next Step
-Now the XML init has been completed, we can move on to parsing the it so it can be used in EXOTica in the [next step](https://github.com/openhumanoids/exotica/wiki/XML-Parsing)
+Now the XML initialisation has been completed, we can begin parsing it to be used in EXOTica in the [next step](https://github.com/openhumanoids/exotica/wiki/XML-Parsing).
