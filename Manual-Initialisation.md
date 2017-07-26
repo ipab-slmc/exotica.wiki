@@ -94,7 +94,75 @@ When we plug in the name of the end-effector `"lwr_arm_6_link"` from our example
 ```
 
 ### Task
+*This needs to be rewritten*
+To create a task, we must assign a weight to each DOF to denote its relative movement cost. This is done by providing a vector of weights `W` which tends to be filled in descending order based on the DOF:
+
+```C++
+    Eigen::VectorXd W(7);
+    W << 7,6,5,4,3,2,1;
+```
+
+As an example, if we had a 3 DOF robot, the weights `W` would be set at:
+
+
+```C++
+    Eigen::VectorXd W(3);
+    W << 3,2,1;
+```
+This weight vector will be sent to the problem in the next step.
+
 ### Problem
+
+In the steps up to this point, we have created generated the components which make up a problem. Now we can move onto initialising a problem using these parts. 
+
+In this example we are interested in setting up a `UnconstrainedEndPoseProblem`, so we use the `UnconstrainedEndPoseProblemInitializer`. Naturally, if your problem is a `SamplingProblem`, then the `SamplingProblemInitializer` would be used and so on. But here we have our current problem initialiser:
+
+```C++
+    UnconstrainedEndPoseProblemInitializer problem("MyProblem",scene,W,false,{map});
+```
+
+into which we pass: 
+* a name for the problem `"MyProblem"` (which we will use later) 
+* the `scene` initialiser we created earlier (the not simply the name of the scene) 
+* the weight vector `W`
+* a debug argument. Here we set it to `false`
+* the `map` initialiser (must be contained in curly braces `{}`)
+
 ### Solver
 
-TBF
+That's the problem set up, now to do the same for the solver. For the problem we have used in the tutorial (`UnconstrainedEndPoseProblem`), the IK solver is the most appropriate solver, so that is the solver we will set up:
+
+```C++
+    IKsolverInitializer solver("MySolver");
+    solver.C = 1e-3;
+    solver.MaxIt = 1;
+    solver.MaxStep = 0.1;
+```
+
+Again, we have an initialiser for the solver (`IKsolverInitializer`) and we instantiate to a container, which here we call `solver`. Also during initialisation, we give the solver a name we we can refer to it later; here we call the solver `"MySolver"`
+
+#### Solver Options
+
+After setting up the solver, there are some options to fill in to set parameters for the solver, some required and some optional. Since we have used the `IKSolver` in the tutorial, the options for this solver are seen below:
+
+```XML
+extend <exotica/MotionSolver>
+Optional double Tolerance = 1e-5;
+Optional double Convergence = 0.0;
+Optional int MaxIt = 50;
+Optional double MaxStep = 0.02;
+Optional double C = 0.0;
+Optional double Alpha = 1.0;
+```
+
+All selections in the `IKSolver` are optional. By referring back to the example code, you see that we decided to set 3 of the options for this solver: 
+```C++
+    solver.C = 1e-3;
+    solver.MaxIt = 1;
+    solver.MaxStep = 0.1;
+```
+This method is extensible to all the options in all the solvers. Before initialising a solver, you should always look for initialisation options, as some may be required. Again, these can be found in:
+
+`exotica/exotations/solvers/<SolverName>/init/<SolverName>.in`
+
+We now almost have a fully initialised hard-coded script. We can now move onto the common initialisation step between hard-coded and XML initialisation [here](https://github.com/openhumanoids/exotica/wiki/Common-Initialisation-Step).
