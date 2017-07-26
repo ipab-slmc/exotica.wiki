@@ -32,4 +32,4 @@ Then use the generic problem holder to create a specific problem for our purpose
     UnconstrainedEndPoseProblem_ptr my_problem = std::static_pointer_cast<UnconstrainedEndPoseProblem>(any_problem);
 ```
 
-After these steps, EXOTica is fully initialised and we can move on to using EXOTica's functionality and requesting trajectories by the Solver solving the problem. 
+After these steps, EXOTica is fully initialised. We can move on to using EXOTica's functionality in the [next tutorial](https://github.com/openhumanoids/exotica/wiki/Using-EXOTica).
