@@ -54,4 +54,4 @@ The final step now we have all the components is to feed the `file_name` and emp
 XMLLoader::load(file_name,solver, problem);
 ```
 
-From here, the XML loader handles everything and will extracts all the initialisation parameters from the XML initialisation file. We're now ready to move onto the final initialisation [step](https://github.com/openhumanoids/exotica/wiki/Common-Initialisation-Step).
+From here, the XML loader handles everything and will extract all the initialisation parameters from the XML initialisation file. We're now ready to move onto the final initialisation [step](https://github.com/openhumanoids/exotica/wiki/Common-Initialisation-Step).
