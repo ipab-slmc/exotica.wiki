@@ -7,3 +7,4 @@
     - **[Manual Initialisation](https://github.com/openhumanoids/exotica/wiki/Manual-Initialisation)**
     - **[Common Initialisation Step](https://github.com/openhumanoids/exotica/wiki/Common-Initialisation-Step)**
 * **[Using EXOTica](https://github.com/openhumanoids/exotica/wiki/Using-EXOTica)**
+* **[Setting up ROSlaunch](https://github.com/openhumanoids/exotica/wiki/Setting-up-ROSlaunch)**
