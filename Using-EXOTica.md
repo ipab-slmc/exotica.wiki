@@ -59,7 +59,7 @@ q << joint_start[0],joint_start[1],joint_start[2],joint_start[3],joint_start[4],
 ```
 and so on. This init joint configuration vector will be sent to the solver later. 
 
-When we do call the solver, we will get the motion plan back as an n*DOF matrix, where n is the number of steps along the trajectory. A dynamic matrix container will need to be created to hold this. This is created in the next line:
+When we do call the solver, we will get the motion plan back as an n*DOF matrix, where n is the number of steps along the trajectory. A dynamically sized matrix container will need to be created to hold this. This is created in the next line:
 ```C++
 Eigen::MatrixXd solution;
 ```
