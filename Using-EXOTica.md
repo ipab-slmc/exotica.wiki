@@ -85,3 +85,58 @@ Now the initial joint positions have been set, we have the solution container an
 ```C++
     any_solver->Solve(q, solution);
 ```
+#### Solution Format
+
+Now we have a solution to our problem. But what does it look like? 
+
+```Shell
+[ INFO] [1501240815.111167097]: Finished solving in 3.085e-05s. Solution [  -0.109557   -0.653855  -0.0687444     1.28515 1.06079e-17           0           0]
+```
+
+When using the IK_solver, as in this tutorial and we set the MaxIt to a high number, we get single solutions to the IK problem, as shown above. This is a print out of the kind of thing you would see if you run this tutorial. This is a vector of angles, one entry for each joint in our robot. Each entry a joint configuration in radians, which will result in the end effector reaching the desired target. 
+
+When using other problems or a different configuration of the `UnconstrainedEndPoseProblem`, trajectories will start to look a little more substantial. The matrix below shows the format of a solution after being solved by the `OMPLSolver`. Note that this solution was computed for a 6DOF robot and thus contains 6 columns. The first row represents the initial joint configuration, which here we set to zeros. The final row shows the configuration of the robot which allows the end-effector to reach the goal. The intermediate rows are the positional configurations that transfer the arm from start to end. The number of rows will be dependent on the distance travelled by the arm.
+
+```
+Solution:
+   [       0            0            0            0              0     1.63042e-322
+    0.134729   0.00623148  -0.00439002     -0.0770144   -6.41669e-18   1.63042e-322
+    0.269458     0.012463  -0.00878005     -0.154029    -1.28334e-17   1.63042e-322
+    0.404187    0.0186944   -0.0131701     -0.231043    -1.92501e-17   1.63042e-322
+    0.538915    0.0249259   -0.0175601     -0.308058    -2.56668e-17   1.63042e-322
+    0.673644    0.0311574   -0.0219501     -0.385072    -3.20835e-17   1.63042e-322
+    0.808373    0.0373889   -0.0263401     -0.462086    -3.85001e-17   1.63042e-322
+    0.943102    0.0436204   -0.0307302     -0.539101    -4.49168e-17   1.63042e-322
+     1.07783    0.0498519   -0.0351202     -0.616115    -5.13335e-17   1.63042e-322
+     1.21256    0.0560833   -0.0395102     -0.69313     -5.77502e-17   1.63042e-322
+     1.34729    0.0623148   -0.0439002     -0.770144    -6.41669e-17   1.63042e-322
+     1.48202    0.0685463   -0.0482903     -0.847158    -7.05836e-17   1.63042e-322
+     1.61675    0.0747778   -0.0526803     -0.924173    -7.70003e-17   1.63042e-322
+     1.75148    0.0810093   -0.0570703     -1.00119     -8.3417e-17    1.63042e-322
+      1.8862    0.0872407   -0.0614603     -1.0782      -8.98337e-17   1.63042e-322
+     2.02093    0.0934722   -0.0658504     -1.15522     -9.62504e-17   1.63042e-322
+     2.15566    0.0997037   -0.0702404     -1.23223     -1.02667e-16   1.63042e-322
+     2.29039     0.105935   -0.0746304     -1.30924     -1.09084e-16   1.63042e-322
+     2.42512     0.112167   -0.0790204     -1.38626     -1.155e-16     1.63042e-322
+     2.55985     0.118398   -0.0834105     -1.46327     -1.21917e-16   1.63042e-322
+     2.69458      0.12463   -0.0878005     -1.54029     -1.28334e-16   1.63042e-322 ]
+```
+
+### Publishing to RVIZ
+
+We've set up or problem, solver and the rest and got our motion plan. EXOTica has the functionality to visualize this in RVIZ, so you can see your plan in action. The parts of the example code we are yet to mention deals with this and we'll go through it now.
+
+Once we have our solution we can move there, which means our new initial configuration the next time we solve the problem will be the same as the goal configuration of this one, so we set it as such:
+```C++
+        q = solution.row(solution.rows() - 1);
+```
+and we send this to the problem:
+```C++
+        my_problem->Update(q);
+```
+Now we can publish those frames to the /joint_states topic to be read by RVIZ:
+```C++
+        my_problem->getScene()->getSolver().publishFrames();
+```
+
+RVIZ can either be set-up manually or via a [ROSlaunch](https://github.com/openhumanoids/exotica/wiki/Setting-up-ROSlaunch) file (recommended). 
