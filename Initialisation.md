@@ -27,4 +27,4 @@ Optional double MaxStep = 0.02;
 Optional double C = 0.0;
 Optional double Alpha = 1.0;
 ```
-The next step is to use these options in initialising EXOTica, which can be done via XML or C++. 
+The next step is to use these options in initialising EXOTica, which can be done via [XML](https://github.com/openhumanoids/exotica/wiki/XML) or [C++](https://github.com/openhumanoids/exotica/wiki/Manual-Initialisation). 
