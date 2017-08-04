@@ -1,5 +1,6 @@
 * **[Home](https://github.com/openhumanoids/exotica/wiki)**
 * **[Prerequisites](https://github.com/openhumanoids/exotica/wiki/Prerequisites)**
+* **[Quick Start](https://github.com/openhumanoids/exotica/wiki/Quick-Start)**
 * **[Initialisation](https://github.com/openhumanoids/exotica/wiki/Initialisation)**
     - **XML**
         - **[XML Initialisation](https://github.com/openhumanoids/exotica/wiki/XML)**
