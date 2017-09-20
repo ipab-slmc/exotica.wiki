@@ -1,6 +1,7 @@
 * **[Home](https://github.com/openhumanoids/exotica/wiki)**
 * **[Prerequisites](https://github.com/openhumanoids/exotica/wiki/Prerequisites)**
-* **[Quick Start](https://github.com/openhumanoids/exotica/wiki/Quick-Start)**
+* **[Quick Start: Python](https://github.com/ipab-slmc/exotica/wiki/Quick-Start:-Python)**
+* **[Quick Start: Cpp](https://github.com/ipab-slmc/exotica/wiki/Quick-Start:-Cpp)**
 * **[Initialisation](https://github.com/openhumanoids/exotica/wiki/Initialisation)**
     - **XML**
         - **[XML Initialisation](https://github.com/openhumanoids/exotica/wiki/XML)**
